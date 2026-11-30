@@ -27,7 +27,6 @@ type Project = {
   description: string;
   tags: string[];
   href: string;
-  demo?: string;
   screenshot?: string;
 };
 
@@ -38,17 +37,23 @@ const PROJECTS: Project[] = [
       "IoT fire-hydrant monitoring platform with live dashboard for pressure, flow, and status telemetry. Full-stack from firmware to React frontend.",
     tags: ["TypeScript", "IoT", "React"],
     href: "https://github.com/rockhubzz/fire-hydrant",
-    demo: "https://fire-hydrant-fawn.vercel.app",
     screenshot: "/screenshots/fire-hydrant.png",
   },
   {
-    name: "MyMBG — Web",
+    name: "MyMBG",
     description:
       "Kitchen operations system for Makan Bergizi Gratis: ingredients, recipes, production tracking, and distribution management.",
     tags: ["TypeScript", "React", "Postgres"],
     href: "https://github.com/rockhubzz/MyMBG-web",
-    demo: "https://my-mbg.vercel.app",
     screenshot: "/screenshots/my-mbg-web.png",
+  },
+  {
+    name: "MyKopdes",
+    description:
+      "Village cooperative management system for inventory, cashier POS, member enrollment, SHU profit-sharing, staff, and financial reports.",
+    tags: ["TypeScript", "C#", "POS"],
+    href: "https://github.com/rockhubzz/MyKopdes",
+    screenshot: "/screenshots/mykopdes.png",
   },
   {
     name: "Jawara",
@@ -532,8 +537,8 @@ function PortfolioPanel() {
         <h2 className="page-title">Portfolio</h2>
         <div className="title-underline" />
         <p className="lead">
-          Things I&apos;ve built — {PROJECTS.length} selected projects. Filter by stack, open the
-          repo, or try the live demo.
+          Things I&apos;ve built — {PROJECTS.length} selected projects. Filter by stack and explore
+          the repositories.
         </p>
       </div>
 
@@ -570,7 +575,6 @@ function PortfolioPanel() {
             <div className="project-body">
               <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                 <span className="badge">{p.tags[0]}</span>
-                {p.demo && <span className="badge badge-dark">Live</span>}
               </div>
               <h3 className="card-title" style={{ fontSize: 24 }}>{p.name}</h3>
               <p className="card-text">{p.description}</p>
@@ -583,11 +587,6 @@ function PortfolioPanel() {
                 <a href={p.href} target="_blank" rel="noreferrer" className="link-strong">
                   Repository →
                 </a>
-                {p.demo && (
-                  <a href={p.demo} target="_blank" rel="noreferrer" className="link-muted">
-                    Demo →
-                  </a>
-                )}
               </div>
             </div>
           </article>
