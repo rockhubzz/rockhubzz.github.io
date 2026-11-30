@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   BookOpen,
@@ -20,9 +19,6 @@ import {
   X,
 } from "lucide-react";
 
-export const Route = createFileRoute("/")({
-  component: VCardPage,
-});
 
 /* ----------------------------------- data ---------------------------------- */
 
@@ -498,30 +494,6 @@ function ResumePanel() {
               ))}
             </div>
           </li>
-          <li className="timeline-item">
-            <span className="timeline-dot" />
-            <div className="timeline-date">2025 — 2026</div>
-            <h3 className="card-title" style={{ fontSize: 24, marginTop: 10 }}>
-              IoT Telemetry — Fire Hydrant
-            </h3>
-            <p className="card-text">Sensors to dashboard: pressure, flow, status telemetry with a polished React frontend.</p>
-          </li>
-          <li className="timeline-item">
-            <span className="timeline-dot" />
-            <div className="timeline-date">2025</div>
-            <h3 className="card-title" style={{ fontSize: 24, marginTop: 10 }}>
-              MyMBG Kitchen Operations
-            </h3>
-            <p className="card-text">Ingredients, recipes, production tracking, and distribution for Makan Bergizi Gratis.</p>
-          </li>
-          <li className="timeline-item">
-            <span className="timeline-dot" />
-            <div className="timeline-date">2024 — 2025</div>
-            <h3 className="card-title" style={{ fontSize: 24, marginTop: 10 }}>
-              Flutter Builds — Jawara
-            </h3>
-            <p className="card-text">Resident records app backed by a PHP service layer.</p>
-          </li>
         </ul>
       </div>
 
@@ -787,3 +759,5 @@ function ContactPanel() {
     </section>
   );
 }
+
+export default VCardPage;
