@@ -129,7 +129,7 @@ const STACK_TABLE = [
 const FAQS = [
   {
     q: "What do you actually do?",
-    a: "Full-stack, mobile, and IoT. I take systems end-to-end — firmware and sensors, brokers, APIs, and a calm UI on top.",
+    a: "Full-stack, mobile, and IoT. I take systems end-to-end, including firmware, sensors, brokers, APIs, and the interface.",
   },
   {
     q: "Are you open to internships or freelance?",
@@ -141,16 +141,16 @@ const FAQS = [
   },
   {
     q: "How do we start?",
-    a: "Send a short brief — scope, timeline, links. I reply with milestones and what I need from you. Email works best.",
+    a: "Send a short brief with scope, timeline, and links. I reply with milestones and what I need from you. Email works best.",
   },
 ];
 
 const FILTERS = ["All", "TypeScript", "Dart", "C++", "PHP", "React"];
 const TABS = [
-  { id: "about", label: "About" },
-  { id: "resume", label: "Resume" },
-  { id: "portfolio", label: "Portfolio" },
-  { id: "contact", label: "Contact" },
+  { id: "about", label: "About", icon: BookOpen },
+  { id: "resume", label: "Resume", icon: GraduationCap },
+  { id: "portfolio", label: "Portfolio", icon: Code2 },
+  { id: "contact", label: "Contact", icon: Mail },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -171,7 +171,7 @@ function useTheme() {
         setTheme("dark");
       }
     } catch {
-      /* storage unavailable — keep light default */
+      /* storage unavailable, keep light default */
     }
   }, []);
 
@@ -183,7 +183,7 @@ function useTheme() {
       /* storage unavailable */
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#17191c" : "#e8eaed");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#1c1e1a" : "#ebe7dc");
   }, [theme]);
 
   return { theme, toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) };
@@ -196,10 +196,28 @@ function VCardPage() {
   return (
     <div className="vcard-page">
       <div className="vcard-container">
+        <header className="folio-header">
+          <div className="folio-identity">
+            <img
+              src="/profile.jpg"
+              alt="Rocky Alessandro Kristanto"
+              className="folio-avatar"
+              width="150"
+              height="150"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+            <div className="folio-name-block">
+              <p className="folio-kicker">Developer portfolio / Selected work</p>
+              <h1 className="folio-name">Rocky Alessandro Kristanto</h1>
+            </div>
+          </div>
+          <Nav active={tab} onChange={setTab} theme={theme} onToggleTheme={toggle} />
+        </header>
         <div className="vcard-layout">
           <Sidebar onNavigate={setTab} />
           <main className="main">
-            <Nav active={tab} onChange={setTab} theme={theme} onToggleTheme={toggle} />
             <div className="main-inner">
               {tab === "about" && <AboutPanel onNavigate={setTab} />}
               {tab === "resume" && <ResumePanel />}
@@ -218,27 +236,12 @@ function VCardPage() {
 function Sidebar({ onNavigate }: { onNavigate: (t: TabId) => void }) {
   return (
     <aside className="sidebar">
-      <div className="avatar-wrap">
-        <img
-          src="/profile.jpg"
-          alt="Rocky Alessandro Kristanto"
-          className="avatar"
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-            const sib = e.currentTarget.nextElementSibling as HTMLElement | null;
-            if (sib) sib.style.display = "grid";
-          }}
-        />
-        <span className="avatar-fallback" style={{ display: "none" }}>
-          RK
-        </span>
-      </div>
+      <p className="sidebar-tagline">
+        I design and build practical digital systems from the firmware up to the interface.
+        Available for internships and focused freelance collaborations.
+      </p>
 
-      <h1 className="sidebar-name">Rocky Alessandro Kristanto</h1>
-      <div className="sidebar-role">
-        <span className="badge badge-dark">Full-Stack · Mobile · IoT</span>
-      </div>
-
+      <div className="sidebar-role">Full-Stack / Mobile / IoT</div>
       <div className="sidebar-divider" />
 
       <ul className="contact-list">
@@ -331,9 +334,6 @@ function Nav({
   const dark = theme === "dark";
   return (
     <nav className="nav" aria-label="Primary">
-      <span className="nav-brand">
-        R<span style={{ color: "var(--text-muted)" }}>/</span>
-      </span>
       <div className="nav-links" role="tablist" aria-label="Portfolio sections">
         {TABS.map((t) => (
           <button
@@ -343,6 +343,7 @@ function Nav({
             onClick={() => onChange(t.id)}
             className={`nav-link ${active === t.id ? "active" : ""}`}
           >
+            <t.icon className="nav-icon" size={20} aria-hidden="true" />
             {t.label}
           </button>
         ))}
@@ -371,7 +372,7 @@ function AboutPanel({ onNavigate }: { onNavigate: (t: TabId) => void }) {
         <h2 className="page-title">About Me</h2>
         <div className="title-underline" />
         <p className="lead">
-          I&apos;m Rocky Alessandro Kristanto — an Informatics Technology student at Politeknik Negeri Malang. I build
+          I&apos;m Rocky Alessandro Kristanto, an Informatics Technology student at Politeknik Negeri Malang. I build
           dedicated systems for real operations, from firmware and sensors to interfaces people
           actually enjoy using. Code isn&apos;t everything. Results matter.
         </p>
@@ -455,7 +456,7 @@ function ResumePanel() {
         <h2 className="page-title">Resume</h2>
         <div className="title-underline" />
         <p className="lead">
-          Four groups, one pipeline — from language to deploy. Education, experience, and working
+          Four groups, one pipeline, from language to deploy. Education, experience, and working
           skills.
         </p>
       </div>
@@ -467,11 +468,11 @@ function ResumePanel() {
         <ul className="timeline">
           <li className="timeline-item">
             <span className="timeline-dot" />
-            <div className="timeline-date">2023 — Present</div>
+            <div className="timeline-date">2023 to Present</div>
             <h3 className="card-title" style={{ fontSize: 24, marginTop: 10 }}>
               Politeknik Negeri Malang
             </h3>
-            <p className="card-text">Diploma IV — Informatics Engineering. Data structures, web, frameworks, mobile, databases, OOP.</p>
+            <p className="card-text">Diploma IV, Informatics Engineering. Data structures, web, frameworks, mobile, databases, OOP.</p>
             <div style={{ marginTop: 15, display: "flex", gap: 10, flexWrap: "wrap" }}>
               {["Data Structures", "Web", "Mobile", "Databases", "OOP"].map((c) => (
                 <span key={c} className="badge">{c}</span>
@@ -488,9 +489,9 @@ function ResumePanel() {
         <ul className="timeline">
           <li className="timeline-item">
             <span className="timeline-dot" />
-            <div className="timeline-date">Aug 2026 — Dec 2026</div>
+            <div className="timeline-date">Aug 2026 to Dec 2026</div>
             <h3 className="card-title" style={{ fontSize: 24, marginTop: 10 }}>
-              Sarastya Agility — Intern
+              Sarastya Agility, Intern
             </h3>
             <p className="card-text">Full Stack Developer Intern. Backend web, Flutter, Next.js, .NET/C#, CI/CD.</p>
             <div style={{ marginTop: 15, display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -537,7 +538,7 @@ function PortfolioPanel() {
         <h2 className="page-title">Portfolio</h2>
         <div className="title-underline" />
         <p className="lead">
-          Things I&apos;ve built — {PROJECTS.length} selected projects. Filter by stack and explore
+          Things I&apos;ve built: {PROJECTS.length} selected projects. Filter by stack and open
           the repositories.
         </p>
       </div>
@@ -564,6 +565,8 @@ function PortfolioPanel() {
                   src={p.screenshot}
                   alt={`${p.name} screenshot`}
                   loading="lazy"
+                  width="800"
+                  height="450"
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
                   }}
@@ -585,7 +588,7 @@ function PortfolioPanel() {
               </div>
               <div className="project-links">
                 <a href={p.href} target="_blank" rel="noreferrer" className="link-strong">
-                  Repository →
+                  Open repository
                 </a>
               </div>
             </div>
@@ -610,6 +613,15 @@ function ContactPanel() {
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
 
+  useEffect(() => {
+    if (!sent) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSent(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [sent]);
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setSent(true);
@@ -622,7 +634,7 @@ function ContactPanel() {
         <div className="title-underline" />
         <p className="lead">
           Have a project in mind? Whether it&apos;s an IoT prototype, a full-stack build, or a
-          mobile app — I&apos;m happy to chat.
+          mobile app. I&apos;m happy to chat.
         </p>
       </div>
 
@@ -671,7 +683,7 @@ function ContactPanel() {
 
         <div className="card">
           <h3 className="card-title" style={{ fontSize: 24 }}>Send a message</h3>
-          <p className="card-text">Opens as a draft — nothing is stored.</p>
+          <p className="card-text">Opens as a draft. Nothing is stored.</p>
           <form onSubmit={submit} style={{ marginTop: 20, display: "flex", flexDirection: "column", gap: 20 }}>
             <div className="form-grid form-grid-2">
               <div>
@@ -716,7 +728,7 @@ function ContactPanel() {
               <a
                 href={`mailto:rockyalessandro7@gmail.com?subject=${encodeURIComponent(
                   `Portfolio inquiry from ${name || "website"}`
-                )}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`}
+                )}&body=${encodeURIComponent(`${message}\n\n- ${name} (${email})`)}`}
                 className="btn-ghost"
               >
                 Open in email
@@ -737,13 +749,13 @@ function ContactPanel() {
             </div>
             <p className="card-text" style={{ marginTop: 15 }}>
               Thanks{name ? `, ${name}` : ""}. Your draft is addressed to
-              rockyalessandro7@gmail.com — click confirm to open your mail app.
+              rockyalessandro7@gmail.com. Confirm to open your mail app.
             </p>
             <div style={{ marginTop: 25, display: "flex", gap: 10, flexWrap: "wrap" }}>
               <a
                 href={`mailto:rockyalessandro7@gmail.com?subject=${encodeURIComponent(
                   `Portfolio inquiry from ${name || "website"}`
-                )}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`}
+                )}&body=${encodeURIComponent(`${message}\n\n- ${name} (${email})`)}`}
                 className="btn-primary"
               >
                 Confirm
